@@ -35869,6 +35869,34 @@
    "retired_in": ""
   },
   {
+   "name": "STRATA_HY4_FLASH_VISION_ASYNC_DECODE",
+   "backends": [
+    "cuda"
+   ],
+   "reads": [
+    {
+     "file": "engine/src/hy4flash_gguf/serve.cpp",
+     "line": 522,
+     "backend": "cuda",
+     "fn": "getenv"
+    }
+   ],
+   "parse": "flag",
+   "default_state": null,
+   "code_default": null,
+   "engine_sets": [],
+   "engine_defaults": [],
+   "launch_files": [],
+   "launch_sets": [],
+   "launch_reads": [],
+   "doc_mentions": [],
+   "status": "opt-in",
+   "owner": "",
+   "note": "Set to 1 to allow asynchronous expert dispatch for single-GPU CUDA decode after a Hy4.1 Flash image prompt. The default keeps the original vision path.",
+   "retire_after": "",
+   "retired_in": ""
+  },
+  {
    "name": "STRATA_HY4_FLASH_VISION_CPU_MAX_PIXELS",
    "backends": [
     "cpu"

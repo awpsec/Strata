@@ -515,6 +515,19 @@ int serve_loop(const ServeState& s) {
             ForwardOptions co=*s.fo;
             co.picture = picture.get();
             co.rope_delta = picture ? 0 : turn_rope_delta;
+#if defined(STRATA_HY4_FLASH_VISION) && !defined(__HIP_PLATFORM_AMD__) && !defined(STRATA_USE_HIP)
+            // As in the DFly loop, generated tokens need only the image RoPE offset.
+            // Passing the full picture past the prompt prevents async expert dispatch.
+            static const bool vision_async_decode = [] {
+                const char* e = std::getenv("STRATA_HY4_FLASH_VISION_ASYNC_DECODE");
+                return e && std::strcmp(e, "1") == 0;
+            }();
+            if (vision_async_decode && co.picture && co.gpu_mode == 0 && produced > 0 &&
+                input.size() == 1 && base >= co.picture->rope.length) {
+                co.picture = nullptr;
+                co.rope_delta = turn_rope_delta;
+            }
+#endif
             co.history=&history;co.want_logits=want;co.logits_last_only=last;
             bool cancelled = false;
             if (allow_cancel) {
